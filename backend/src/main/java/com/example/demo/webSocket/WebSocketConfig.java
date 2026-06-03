@@ -27,7 +27,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws")
                 .addInterceptors(authHandshakeInterceptor)
-                .setAllowedOrigins("http://localhost:5173");
+                .setAllowedOriginPatterns(
+                        "http://localhost:5173",
+                        "https://*.ngrok-free.app",
+                        "http://*.ngrok-free.app",
+                        "https://*.ngrok.io",
+                        "http://*.ngrok.io"
+                );
     }
 
     @Override

@@ -1,13 +1,17 @@
 import axios from 'axios';
+import { getApiBaseUrl, getNgrokHeaders } from './apiConfig';
 
 // Create an Axios instance with a base URL
 const apiClient = axios.create({
-  baseURL: 'http://localhost:8080'
+  baseURL: getApiBaseUrl(),
+  headers: getNgrokHeaders(),
 });
 
 // Request interceptor to add authorization token to headers
 apiClient.interceptors.request.use(
   (config) => {
+    Object.assign(config.headers, getNgrokHeaders());
+
     const token = localStorage.getItem('token'); // Retrieve token from local storage
 
     // If a token exists, add it to the Authorization header
@@ -28,10 +32,14 @@ apiClient.interceptors.response.use(
     if (axios.isAxiosError(error) && error.response) {
       // Handle 403 Forbidden errors specifically
       if (error.response.status === 403) {
-        console.warn('403 Forbidden - Redirecting to login');
-        localStorage.removeItem('token'); // Clear the invalid token
-        window.location.href = '/login'; // Redirect the user to the login page
-        // Reject the promise to stop further processing of this error in the component
+        const requestUrl = error.config?.url ?? '';
+        const isAuthRequest =
+          requestUrl.includes('/auth/login') || requestUrl.includes('/users/register');
+        if (!isAuthRequest && localStorage.getItem('token')) {
+          console.warn('403 Forbidden - Redirecting to login');
+          localStorage.removeItem('token');
+          window.location.href = '/login';
+        }
         return Promise.reject(error);
       }
 

@@ -196,8 +196,9 @@ public class DataSeeder implements CommandLineRunner {
             UserProfile profile = new UserProfile();
             UserInterestVector interestVector = new UserInterestVector();
 
-            profile.setName(generateRandomString(5, 15));
-            user.setUsername("username "+ profile.getName());
+            String randomPart = generateRandomString(5, 15);
+            profile.setName("nm" + randomPart);
+            user.setUsername("usrnm" + randomPart);
 
             user.setPassword(passwordEncoder.encode("pw"));
 

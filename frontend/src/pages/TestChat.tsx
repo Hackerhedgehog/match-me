@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import "../styles/TestChat.css";
 import { useWebSocket } from "../providers/WebSocketProvider";
 import apiClient from "../utils/apiClient";
-import axios from "axios";
 
 type Game = {
     name: string;
@@ -24,8 +23,8 @@ const TestChat = () => {
     const [selectedGames, setSelectedGames] = useState<Set<Game>>(new Set());
 
     useEffect(() => {
-        axios
-            .get<Game[]>("http://localhost:8080/games")
+        apiClient
+            .get<Game[]>("/games")
             .then((response) => {
                 setGames(response.data);
             })
@@ -86,8 +85,8 @@ const TestChat = () => {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await axios.patch(
-                `http://localhost:8080/users?id=2`,
+            const response = await apiClient.patch(
+                `/users?id=2`,
                 data, // axios auto JSON to body
                 {
                     headers: {

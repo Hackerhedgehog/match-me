@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import axios from "axios";
+import apiClient from "../utils/apiClient";
 import { UserRegistration } from "../types/UserRegistration";
 import { Game } from "../types/Game";
 import { Coordinates } from "../types/Cordinates"; // Ensure this path is correct
@@ -61,8 +61,8 @@ const useRegistrationForm = ({}: UseRegistrationFormProps = {}) => {
      * useEffect hook to fetch the list of available games from the backend when the hook mounts.
      */
     useEffect(() => {
-        axios
-            .get<Game[]>("http://localhost:8080/games") // Adjust URL as per your API
+        apiClient
+            .get<Game[]>("/games")
             .then((response) => {
                 setGames(response.data);
             })

@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Client, IMessage, StompHeaders } from "@stomp/stompjs";
 import { ChatMessage } from '../types/ChatMessage';
+import { getNgrokHeaders, getWebSocketUrl } from '../utils/apiConfig';
 
 /**
  * Defines the parameters for the useWebSocketConnection hook.
@@ -56,8 +57,9 @@ const useWebSocketConnection = ({
         }
 
         const stompClient = new Client({
-            brokerURL: `ws://localhost:8080/ws?token=${jwtToken}`,
+            brokerURL: getWebSocketUrl(jwtToken),
             connectHeaders: {
+                ...getNgrokHeaders(),
                 Authorization: `Bearer ${jwtToken}`,
             } as StompHeaders,
             debug: (str) => console.log("[STOMP]", str),

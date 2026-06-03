@@ -5,6 +5,7 @@ import { getUserIdentifierFromToken, isAuthenticated } from "../utils/auth";
 import "../styles/ColorPallette.css";
 // Импортируйте useWebSocket из вашего контекста
 import { useWebSocket } from '../providers/WebSocketProvider'; // <-- НОВОЕ: Импорт контекста
+import apiClient from '../utils/apiClient';
 
 interface User {
     id: number;
@@ -56,22 +57,12 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
         setLoading(true);
 
         try {
-            const response = await fetch("http://localhost:8080/auth/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    usernameOrEmail,
-                    password,
-                }),
+            const response = await apiClient.post("/auth/login", {
+                usernameOrEmail,
+                password,
             });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Login failed");
-            }
+            const data = response.data;
 
             const receivedToken: string = data.token;
             localStorage.setItem("token", receivedToken);
