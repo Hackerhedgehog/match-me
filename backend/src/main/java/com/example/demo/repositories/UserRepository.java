@@ -76,7 +76,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 }
 
 
-
+/// Old query with GEO distance filtering (google API failed so we removed it)
 /*
   @Query(value = """
             SELECT u.*,
